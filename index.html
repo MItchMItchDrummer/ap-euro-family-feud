@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Euro Family Feud</title>
+<style>
+:root{--navy:#10284d;--blue:#204c7e;--gold:#f4d477;--red:#793e4b;--ink:#142a48;--paper:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#244d7c,#0b1d37 72%);font-family:Arial,Helvetica,sans-serif;color:#fff;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:22px 16px 50px}
+header{text-align:center;padding:16px 0 22px}header .eyebrow{color:var(--gold);font-size:.78rem;letter-spacing:.22em;font-weight:bold}h1{font-size:clamp(2rem,6vw,3.8rem);margin:8px 0;font-weight:950;letter-spacing:-.04em}header p{color:#d8e6f7;margin:0}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.team{background:#204c7e;border:3px solid transparent;border-radius:15px;padding:14px;text-align:center}.team.red{background:var(--red)}.team.active{border-color:var(--gold);box-shadow:0 0 0 3px #f4d47735}.team input{background:transparent;color:white;border:0;text-align:center;font-weight:bold;font-size:1rem;width:100%;outline:none}.score{font-size:2.5rem;font-weight:900;margin:3px 0}.small{font-size:.72rem;letter-spacing:.12em;font-weight:bold;color:#d7e6f6}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:12px 0 20px}.tab,.btn{border:1px solid #8da7c5;background:#17385f;color:white;padding:9px 13px;border-radius:9px;font-weight:bold}.tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+main{background:#f5f7fb;color:#142a48;border-radius:18px;padding:clamp(15px,3vw,28px);box-shadow:0 14px 50px #0005}.roundmeta{color:#526c8b;font-size:.75rem;font-weight:900;letter-spacing:.13em}.question{font-size:clamp(1.25rem,3vw,1.9rem);line-height:1.2;margin:9px 0 16px}.board{background:linear-gradient(145deg,#10284d,#1e4b7c);border-radius:14px;padding:15px;color:white}.boardtitle{text-align:center;color:var(--gold);font-size:.72rem;letter-spacing:.18em;font-weight:bold;margin-bottom:12px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{min-height:60px;background:#204c7e;color:white;border:1px solid #6384a8;border-radius:9px;padding:10px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:bold}.answer .pts{font-size:1.15rem;color:var(--gold)}.answer.revealed{background:var(--gold);color:var(--ink);border-color:#ffe8a1}.answer.revealed .pts{color:var(--ink)}.answer:disabled{cursor:default;opacity:1}
+.strikes{text-align:center;color:#ff7474;font-size:2rem;font-weight:900;letter-spacing:.2em;margin:8px}.status{text-align:center;color:#d9e7f6;font-size:.88rem;min-height:20px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.controls button{flex:1}.btn.primary{background:#24558b;border-color:#24558b}.btn.dark{background:#e5ebf3;color:#173454;border-color:#c6d2e0}.btn.danger{background:#803e4b;border-color:#803e4b}.notice{background:#e8eef6;border-radius:9px;padding:11px;font-weight:bold;color:#1b385b;min-height:42px}
+.panel{margin-top:18px;border:1px solid #cbd5e1;border-radius:13px;padding:15px;color:#142a48}.panel h2{font-size:1.05rem;margin:0 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label,.fastrow label{font-size:.8rem;font-weight:bold}.fields input,.fastrow input{display:block;width:100%;padding:9px;border:1px solid #bdc9d8;border-radius:8px;margin-top:5px;color:#142a48;background:white}.muted{color:#61748c;font-size:.83rem}.fastgrid{display:grid;gap:12px}.fastrow{background:#edf1f7;border-radius:10px;padding:12px}.fastrow p{font-weight:bold;margin:0 0 8px}.fastrow details{font-size:.8rem;margin-top:8px}.fastscores{display:flex;justify-content:space-between;border-top:1px solid #cbd5e1;margin-top:12px;padding-top:12px;font-weight:bold}.hostkey{color:#142a48}.hostkey details{border-top:1px solid #d2dbe6;padding:10px 0}.hostkey summary{cursor:pointer;font-weight:bold}.hostkey li{margin:5px 0}.footer{text-align:center;color:#bdcce0;font-size:.75rem;margin-top:18px}
+@media(max-width:600px){.answers{grid-template-columns:1fr}.scoreboard{gap:8px}.score{font-size:2rem}.wrap{padding:12px 10px 35px}.team{padding:10px 5px}}
+@media print{body{background:white}.controls,.tabs,.panel{display:none!important}main{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="eyebrow">THE CLASSROOM EDITION</div><h1>AP EURO FAMILY FEUD</h1><p>Renaissance & Exploration · c. 1450–1648</p></header>
+<section class="scoreboard">
+ <div class="team active" id="team0"><input id="name0" value="TEAM BLUE" maxlength="22" aria-label="Blue team name"><div class="score" id="score0">0</div><div class="small">POINTS</div></div>
+ <div class="team red" id="team1"><input id="name1" value="TEAM RED" maxlength="22" aria-label="Red team name"><div class="score" id="score1">0</div><div class="small">POINTS</div></div>
+</section>
+<nav class="tabs" id="tabs" aria-label="Rounds"></nav>
+<main>
+ <div class="roundmeta" id="roundmeta">ROUND 1 · RENAISSANCE & HUMANISM</div>
+ <h2 class="question" id="question"></h2>
+ <section class="board"><div class="boardtitle">THE ANSWER BOARD</div><div class="answers" id="answers"></div><div class="strikes" id="strikes">○ ○ ○</div><div class="status" id="boardstatus"></div></section>
+ <div class="controls">
+  <button class="btn danger" id="strike">✕ Strike</button><button class="btn dark" id="clearstrikes">Reset strikes</button><button class="btn primary" id="steal">Steal remaining</button>
+ </div>
+ <div class="controls">
+  <button class="btn dark" id="playblue">Blue playing</button><button class="btn dark" id="playred">Red playing</button><button class="btn dark" id="undo">↶ Undo</button><button class="btn dark" id="revealall">Reveal all</button><button class="btn primary" id="next">Next round →</button>
+ </div>
+ <div class="notice" id="notice" role="status" aria-live="polite">Game ready. Select an answer to reveal it.</div>
+ <section class="panel">
+  <h2>Host settings</h2><p class="muted">Edit team names above. Select which team is answering before revealing answers. Round multipliers: rounds 1–2 ×1, rounds 3–4 ×2, rounds 5–6 ×3.</p>
+  <div class="controls"><button class="btn dark" id="fullscreen">⛶ Projector fullscreen</button><button class="btn dark" id="reset">Reset entire game</button></div>
+ </section>
+ <section class="panel">
+  <h2>Fast Money finale</h2><p class="muted">Two players from the winning team answer five questions each. The host enters scores using the answer examples. Reach 200 combined points to win.</p>
+  <div class="controls"><button class="btn primary" id="player1">Player 1</button><button class="btn primary" id="player2">Player 2</button></div>
+  <div id="fastpanel" hidden><h3 id="fasttitle">Player 1</h3><div class="fastgrid" id="fastquestions"></div><div class="fastscores"><span>Player subtotal</span><span id="subtotal">0</span></div></div>
+  <div class="fastscores"><span>Player 1: <b id="fastscore0">0</b></span><span>Player 2: <b id="fastscore1">0</b></span><span>Total: <b id="fasttotal">0 / 200</b></span></div><p id="fastresult" aria-live="polite"></p>
+ </section>
+ <section class="panel hostkey">
+  <h2>Host answer key & accepted alternatives</h2><p class="muted">These are original classroom review prompts and suggested answer boards, not official survey results or copied AMSCO questions. Accept equivalent historically accurate answers at your discretion.</p><div id="key"></div>
+ </section>
+</main>
+<div class="footer">Original AP European History Unit 1 review game · Built for classroom host mode</div>
+</div>
+<script>
+const rounds=[
+{topic:"Renaissance & Humanism",q:"Name an important characteristic of Renaissance humanism.",a:[["Classical Greek and Roman texts",30,"Classical learning; antiquity; ancient literature"],["Focus on human potential and achievement",25,"Human dignity; human capabilities; studying humanity"],["Individualism",20,"Personal achievement; individual accomplishment"],["Secular subjects alongside religion",15,"Worldly concerns; secular learning"],["Civic humanism",10,"Civic engagement; active citizenship"]]},
+{topic:"Renaissance Art & Ideas",q:"Name an innovation or technique associated with Renaissance art and culture.",a:[["Linear perspective",30,"Perspective; vanishing point"],["Realism and naturalism",25,"Realistic human anatomy; lifelike depictions"],["Oil painting",20,"Oil paints; oil-based pigments"],["Patronage by wealthy families",15,"Medici; wealthy patrons; church patronage"],["Printing press",10,"Gutenberg; movable-type printing"]]},
+{topic:"Northern Renaissance & New Monarchies",q:"Name a way European monarchs strengthened their power during this period.",a:[["Standing armies",30,"Permanent armies; military forces"],["Centralized taxation",25,"Regular taxes; tax collection"],["Professional bureaucracies",20,"Government officials; administrative systems"],["Reducing noble independence",15,"Limiting feudal lords; weakening nobles"],["Royal control over the church or religion",10,"Royal supremacy; control of religious institutions"]]},
+{topic:"Exploration & Navigation",q:"Name something that helped Europeans explore across the oceans.",a:[["Caravel",30,"Caravel ship; improved sailing vessels"],["Compass",25,"Magnetic compass"],["Astrolabe",20,"Astrolabe; navigational instruments"],["Improved maps and navigation charts",15,"Cartography; portolan charts"],["State funding and sponsorship",10,"Portuguese or Spanish royal sponsorship"]]},
+{topic:"Conquest & Columbian Exchange",q:"Name something brought from the Americas to Afro-Eurasia during the Columbian Exchange.",a:[["Potatoes",30,"Potato"],["Maize (corn)",25,"Corn; maize"],["Tomatoes",20,"Tomato"],["Cacao (chocolate)",15,"Cacao; cocoa; chocolate"],["Tobacco",10,"Tobacco leaves"]]},
+{topic:"Economic Change & Global Trade",q:"Name an economic development associated with European expansion and the Commercial Revolution.",a:[["Growth of overseas trade",30,"Global trade; Atlantic trade; trade networks"],["Joint-stock companies",25,"Joint stock; investors; shared investment"],["Mercantilism",20,"Bullionism; favorable balance of trade; colonial resources"],["Banking and credit expansion",15,"Bills of exchange; loans; financial institutions"],["Influx of silver and new wealth",10,"American silver; precious metals; Price Revolution"]]}
+];
+const fast=[
+{q:"Name a major Renaissance humanist.",a:["Petrarch","Erasmus","Thomas More","Pico della Mirandola"]},
+{q:"Name a European explorer associated with overseas expansion.",a:["Christopher Columbus","Vasco da Gama","Ferdinand Magellan","Bartolomeu Dias"]},
+{q:"Name a crop or food from the Americas introduced to Europe.",a:["Potato","Maize / corn","Tomato","Cacao"]},
+{q:"Name a country that established an early overseas empire.",a:["Spain","Portugal","England","France","Netherlands"]},
+{q:"Name an economic policy or system associated with early modern European states.",a:["Mercantilism","Bullionism","Colonial trade monopoly","Chartered trading companies"]}
+];
+let s={scores:[0,0],active:0,round:0,strikes:0,revealed:rounds.map(()=>[]),history:[],fastPoints:[Array(5).fill(0),Array(5).fill(0)]};
+const $=id=>document.getElementById(id), mult=()=>s.round<2?1:s.round<4?2:3;
+const teamName=i=>$("name"+i).value.trim()||`TEAM ${i?"RED":"BLUE"}`;
+function save(){s.history.push(JSON.stringify({scores:s.scores,active:s.active,round:s.round,strikes:s.strikes,revealed:s.revealed,fastPoints:s.fastPoints}));if(s.history.length>50)s.history.shift()}
+function msg(t){$("notice").textContent=t}
+function remaining(){return rounds[s.round].a.reduce((n,a,i)=>n+(s.revealed[s.round].includes(i)?0:a[1]),0)}
+function render(){
+ let r=rounds[s.round];$("roundmeta").textContent=`ROUND ${s.round+1} · ${r.topic.toUpperCase()}`;$("question").textContent=r.q;
+ $("team0").classList.toggle("active",s.active===0);$("team1").classList.toggle("active",s.active===1);
+ for(let i=0;i<2;i++)$("score"+i).textContent=s.scores[i];
+ $("tabs").innerHTML=rounds.map((r,i)=>`<button class="tab ${i===s.round?'active':''}" data-r="${i}">${i+1}</button>`).join("");
+ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>go(+b.dataset.r));
+ $("answers").innerHTML=r.a.map((a,i)=>{let yes=s.revealed[s.round].includes(i);return `<button class="answer ${yes?'revealed':''}" data-a="${i}" ${yes?'disabled':''}><span>${i+1}. ${yes?a[0]:'????????????????'}</span><span class="pts">${yes?a[1]*mult():'?'}</span></button>`}).join("");
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>reveal(+b.dataset.a));
+ $("strikes").textContent=[0,1,2].map(i=>i<s.strikes?"✕":"○").join(" ");
+ $("boardstatus").textContent=`${s.revealed[s.round].length}/5 revealed · ${remaining()} base points remaining · ×${mult()} multiplier`;
+ $("playblue").classList.toggle("primary",s.active===0);$("playred").classList.toggle("primary",s.active===1);
+ $("key").innerHTML=rounds.map((r,i)=>`<details><summary>Round ${i+1}: ${r.topic}</summary><ol>${r.a.map(a=>`<li><b>${a[0]}</b> — ${a[1]} points<br><span class="muted">Accepted: ${a[2]}</span></li>`).join("")}</ol></details>`).join("")+`<details><summary>Fast Money answer examples</summary>${fast.map((q,i)=>`<p><b>${i+1}. ${q.q}</b><br>${q.a.join(" · ")}</p>`).join("")}</details>`;
+ renderFast();
+}
+function reveal(i){if(s.revealed[s.round].includes(i))return;save();s.revealed[s.round].push(i);let p=rounds[s.round].a[i][1]*mult();s.scores[s.active]+=p;msg(`${teamName(s.active)} earns ${p} points!`);render()}
+function go(i){s.round=i;s.strikes=0;render();msg(`Round ${i+1}: ${rounds[i].topic}`)}
+function strike(){if(s.strikes>=3){msg("Three strikes! Switch teams for a steal attempt.");return}save();s.strikes++;msg(s.strikes===3?"THREE STRIKES! Give the other team one chance to steal.":`Strike ${s.strikes} of 3.`);render()}
+function steal(){if(s.strikes<3){msg("The opposing team can steal after three strikes.");return}if(!remaining()){msg("No unrevealed points remain.");return}save();let p=remaining()*mult();s.scores[s.active]+=p;s.revealed[s.round]=[0,1,2,3,4];msg(`${teamName(s.active)} steals ${p} points!`);render()}
+function undo(){if(!s.history.length){msg("Nothing to undo.");return}s=JSON.parse(s.history.pop());render();msg("Last action undone.")}
+function renderFast(){let a=s.fastPoints.map(x=>x.reduce((p,n)=>p+n,0)),total=a[0]+a[1];$("fastscore0").textContent=a[0];$("fastscore1").textContent=a[1];$("fasttotal").textContent=`${total} / 200`;$("fastresult").textContent=total>=200?"🏆 FAST MONEY CHAMPIONS!":`${200-total} points away from the target.`}
+function showFast(p){$("fastpanel").hidden=false;$("fasttitle").textContent=`Player ${p+1} · Fast Money`;$("fastquestions").innerHTML=fast.map((q,i)=>`<div class="fastrow"><p>${i+1}. ${q.q}</p><label>Your answer<input placeholder="Enter answer (host records points)" id="fa${p}_${i}"></label><label>Points (0–100)<input type="number" min="0" max="100" id="fp${p}_${i}" value="${s.fastPoints[p][i]}"></label><details><summary>Host answer examples</summary>${q.a.join(" · ")}</details></div>`).join("");
+ fast.forEach((q,i)=>$("fp"+p+"_"+i).addEventListener("input",e=>{s.fastPoints[p][i]=Math.max(0,Math.min(100,+e.target.value||0));$("subtotal").textContent=s.fastPoints[p].reduce((x,y)=>x+y,0);renderFast()}));$("subtotal").textContent=s.fastPoints[p].reduce((x,y)=>x+y,0)}
+$("strike").onclick=strike;$("clearstrikes").onclick=()=>{save();s.strikes=0;render();msg("Strikes reset.")};$("steal").onclick=steal;$("playblue").onclick=()=>{s.active=0;render();msg("Blue team is answering.")};$("playred").onclick=()=>{s.active=1;render();msg("Red team is answering.")};$("undo").onclick=undo;$("revealall").onclick=()=>{save();let n=0;rounds[s.round].a.forEach((a,i)=>{if(!s.revealed[s.round].includes(i)){n+=a[1]*mult();s.revealed[s.round].push(i)}});s.scores[s.active]+=n;render();msg(`All answers revealed. ${teamName(s.active)} receives ${n} points.`)};$("next").onclick=()=>s.round===5?msg("Final round complete! Continue to Fast Money below."):go(s.round+1);
+ $("player1").onclick=()=>showFast(0);$("player2").onclick=()=>showFast(1);
+ $("fullscreen").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+ $("reset").onclick=()=>{if(!confirm("Reset scores, answers, strikes, and Fast Money scores?"))return;s={scores:[0,0],active:0,round:0,strikes:0,revealed:rounds.map(()=>[]),history:[],fastPoints:[Array(5).fill(0),Array(5).fill(0)]};render();msg("New game started.")};
+ render();
+</script>
+</body></html>
